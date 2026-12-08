@@ -1,5 +1,7 @@
 # 2D Minecraft
 
+Avaliable for download on Modrinth and Curseforge: https://modrinth.com/mod/2d-minecraft, https://www.curseforge.com/minecraft/mc-mods/minecraft-2d
+
 Have you ever wanted to play minecraft but 2D? Here you have it!
 
 Play a unique minecraft experience with a 3 blocks wide world and a locked in place camera!
