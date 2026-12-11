@@ -8,6 +8,8 @@ A rewrite of 2D Minecraft. Create a world with the 2D world world type to play.
 
 ## What's New
 
+- Minecraft 26.4 support (Fabric and NeoForge).
+
 - New camera modes:
   - Locked (Side) (default)
   - Locked (Angled)

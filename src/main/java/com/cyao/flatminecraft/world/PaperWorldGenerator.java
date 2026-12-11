@@ -109,7 +109,17 @@ public class PaperWorldGenerator extends NoiseBasedChunkGenerator {
 		return chunk;
 	}
 
-	//? if >=26 {
+	//? if >=26.4 {
+	/*@Override
+	public CompletableFuture<ChunkAccess> buildTerrain(ChunkAccess chunk, Blender blender, RandomState randomState, StructureManager structureManager,
+			WorldGenRegion carverBiomeRegion, Set<Holder<Biome>> possibleBiomes) {
+		if (!containsStrip(chunk)) {
+			return CompletableFuture.completedFuture(chunk);
+		}
+		return super.buildTerrain(chunk, blender, randomState, structureManager, carverBiomeRegion, possibleBiomes)
+				.thenApply(PaperWorldGenerator::clearOutsideStrip);
+	}
+	*///?} else if >=26 {
 	/*@Override
 	public CompletableFuture<ChunkAccess> buildTerrain(ChunkAccess chunk, Blender blender, RandomState randomState, StructureManager structureManager,
 			BiomeManager biomeManager, WorldGenRegion carverBiomeRegion, Set<Holder<Biome>> possibleBiomes) {

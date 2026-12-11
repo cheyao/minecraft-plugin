@@ -2,11 +2,15 @@ package com.cyao.flatminecraft;
 
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.Mth;
 
-//? if >=26 {
+//? if >=26.4 {
+/*import net.minecraft.advancements.predicates.MinMaxBounds;
+import net.minecraft.commands.arguments.IntegerArgument;
+*///?} else if >=26 {
 /*import com.mojang.brigadier.arguments.IntegerArgumentType;
-import com.mojang.serialization.Codec;
+*///?}
+//? if >=26 {
+/*import com.mojang.serialization.Codec;
 import net.minecraft.world.flag.FeatureFlagSet;
 import net.minecraft.world.level.gamerules.GameRule;
 import net.minecraft.world.level.gamerules.GameRuleCategory;
@@ -33,18 +37,23 @@ public final class PlayableWidth {
 
 	/^* Registered by the loader entrypoints, into the game rule registry. ^/
 	public static GameRule<Integer> createRule() {
-		rule = new GameRule<>(GameRuleCategory.PLAYER, GameRuleType.INT, IntegerArgumentType.integer(MIN, MAX),
+		//? if >=26.4 {
+		/^var argument = new IntegerArgument(MinMaxBounds.Bounds.between(MIN, MAX));
+		^///?} else {
+		/^var argument = IntegerArgumentType.integer(MIN, MAX);
+		^///?}
+		rule = new GameRule<>(GameRuleCategory.PLAYER, GameRuleType.INT, argument,
 				GameRuleTypeVisitor::visitInteger, Codec.intRange(MIN, MAX), value -> value, DEFAULT, FeatureFlagSet.of());
 		return rule;
 	}
 
 	public static int get(ServerLevel level) {
-		return Mth.clamp(level.getGameRules().get(rule), MIN, MAX);
+		return clamp(level.getGameRules().get(rule), MIN, MAX);
 	}
 
 	/^* Changes the game rule. Server thread only. ^/
 	public static void set(MinecraftServer server, int width) {
-		server.getGameRules().set(rule, Mth.clamp(width, MIN, MAX), server);
+		server.getGameRules().set(rule, clamp(width, MIN, MAX), server);
 	}
 	*///?} else {
 	private static GameRules.Key<GameRules.IntegerValue> key;
@@ -55,14 +64,18 @@ public final class PlayableWidth {
 	}
 
 	public static int get(ServerLevel level) {
-		return Mth.clamp(level.getGameRules().getInt(key), MIN, MAX);
+		return clamp(level.getGameRules().getInt(key), MIN, MAX);
 	}
 
 	/** Changes the game rule. Server thread only. */
 	public static void set(MinecraftServer server, int width) {
-		server.getGameRules().getRule(key).set(Mth.clamp(width, MIN, MAX), server);
+		server.getGameRules().getRule(key).set(clamp(width, MIN, MAX), server);
 	}
 	//?}
+
+	private static int clamp(int value, int min, int max) {
+		return Math.max(min, Math.min(max, value));
+	}
 
 	private PlayableWidth() {
 	}

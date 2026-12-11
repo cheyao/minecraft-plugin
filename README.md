@@ -8,6 +8,7 @@ Play a unique minecraft experience with a 3 blocks wide world and a locked in pl
 
 | Minecraft | Loaders                                                          |
 |-----------|------------------------------------------------------------------|
+| 26.4      | Fabric, NeoForge                                                 |
 | 26.3      | Fabric, NeoForge                                                 |
 | 1.21.1    | Fabric, NeoForge                                                 |
 | 1.20.1    | Fabric, Forge (the Forge build also runs on NeoForge for 1.20.1) |
