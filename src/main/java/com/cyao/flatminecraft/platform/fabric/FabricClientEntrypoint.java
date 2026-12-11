@@ -15,11 +15,11 @@ public class FabricClientEntrypoint implements ClientModInitializer {
 		FlatMinecraft.onInitializeClient();
 
 		//? if >=1.20.5 {
-		ClientPlayNetworking.registerGlobalReceiver(PaperWorldPayload.TYPE, (payload, context) -> FlatMinecraft.onClientPayload(payload.active()));
+		ClientPlayNetworking.registerGlobalReceiver(PaperWorldPayload.TYPE, (payload, context) -> FlatMinecraft.onClientPayload(payload));
 		//?} else {
 		/*ClientPlayNetworking.registerGlobalReceiver(PaperWorldPayload.ID, (client, handler, buf, responseSender) -> {
-			boolean active = PaperWorldPayload.read(buf).active();
-			client.execute(() -> FlatMinecraft.onClientPayload(active));
+			PaperWorldPayload payload = PaperWorldPayload.read(buf);
+			client.execute(() -> FlatMinecraft.onClientPayload(payload));
 		});
 		*///?}
 		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> FlatMinecraft.onClientDisconnect());

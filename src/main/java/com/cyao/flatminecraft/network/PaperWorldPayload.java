@@ -8,12 +8,12 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 
 /**
- * Sent to a client whenever it enters a level, telling it whether that level is a paper world.
+ * Sent to a client whenever it enters a level, telling it whether that level is a paper world and its playable width.
  */
-public record PaperWorldPayload(boolean active) implements CustomPacketPayload {
+public record PaperWorldPayload(boolean active, int playableWidth) implements CustomPacketPayload {
 	public static final Type<PaperWorldPayload> TYPE = new Type<>(FlatMinecraft.id("paper_world"));
 	public static final StreamCodec<ByteBuf, PaperWorldPayload> CODEC =
-			StreamCodec.composite(ByteBufCodecs.BOOL, PaperWorldPayload::active, PaperWorldPayload::new);
+			StreamCodec.composite(ByteBufCodecs.BOOL, PaperWorldPayload::active, ByteBufCodecs.VAR_INT, PaperWorldPayload::playableWidth, PaperWorldPayload::new);
 
 	@Override
 	public Type<? extends CustomPacketPayload> type() {
@@ -25,16 +25,17 @@ public record PaperWorldPayload(boolean active) implements CustomPacketPayload {
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
 
-// Sent to a client whenever it enters a level, telling it whether that level is a paper world.
-public record PaperWorldPayload(boolean active) {
+// Sent to a client whenever it enters a level, telling it whether that level is a paper world and its playable width.
+public record PaperWorldPayload(boolean active, int playableWidth) {
 	public static final ResourceLocation ID = FlatMinecraft.id("paper_world");
 
 	public static PaperWorldPayload read(FriendlyByteBuf buf) {
-		return new PaperWorldPayload(buf.readBoolean());
+		return new PaperWorldPayload(buf.readBoolean(), buf.readVarInt());
 	}
 
 	public void write(FriendlyByteBuf buf) {
 		buf.writeBoolean(this.active);
+		buf.writeVarInt(this.playableWidth);
 	}
 }
 *///?}

@@ -28,7 +28,7 @@ import java.util.function.Supplier;
 
 @Mod(FlatMinecraft.MOD_ID)
 public class ForgeEntrypoint {
-	private static final String PROTOCOL_VERSION = "1";
+	private static final String PROTOCOL_VERSION = "2";
 	// Optional on both sides, so clients and servers without the mod can still connect
 	public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
 			PaperWorldPayload.ID,
@@ -61,7 +61,7 @@ public class ForgeEntrypoint {
 	}
 
 	private static void handlePayload(PaperWorldPayload payload, Supplier<NetworkEvent.Context> context) {
-		context.get().enqueueWork(() -> FlatMinecraft.onClientPayload(payload.active()));
+		context.get().enqueueWork(() -> FlatMinecraft.onClientPayload(payload));
 		context.get().setPacketHandled(true);
 	}
 

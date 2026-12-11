@@ -29,6 +29,10 @@ platform {
 		required("fabricloader") {
 			fabricLikeVersionRange = ">=${prop("deps.fabric-loader")}"
 		}
+		// Opens the settings screen from the mod list
+		optional("modmenu") {
+			slug("modmenu")
+		}
 	}
 }
 
@@ -56,6 +60,7 @@ loom {
 repositories {
 	mavenCentral()
 	strictMaven("https://api.modrinth.com/maven", "maven.modrinth") { name = "Modrinth" }
+	strictMaven("https://maven.terraformersmc.com/releases", "com.terraformersmc") { name = "TerraformersMC" }
 }
 
 configurations.all {
@@ -77,4 +82,7 @@ dependencies {
 	// implementation(libs.moulberry.mixinconstraints)
 	// include(libs.moulberry.mixinconstraints)
 	modImplementation("net.fabricmc.fabric-api:fabric-api:${prop("deps.fabric-api")}")
+	// Optional: compiled against, and installed in the development client, but not required by the mod
+	modCompileOnly("com.terraformersmc:modmenu:${prop("deps.modmenu")}") { isTransitive = false }
+	modLocalRuntime("com.terraformersmc:modmenu:${prop("deps.modmenu")}") { isTransitive = false }
 }

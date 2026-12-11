@@ -23,6 +23,6 @@ public abstract class EntityMixin {
 		if (!PaperWorld.isActive(this.level()) || PaperWorld.isGenerating()) {
 			return z;
 		}
-		return Mth.clamp(z, PaperWorld.MIN_ENTITY_Z, PaperWorld.MAX_ENTITY_Z);
+		return PaperWorld.clampEntityZ(this.level(), z);
 	}
 }

@@ -1,30 +1,20 @@
-# 2.0.0
+# 2.1.0
 
 A rewrite of 2D Minecraft. Create a world with the 2D world world type to play.
 
-## Versions and loaders
+## New Dependencies
 
-- Now available for Minecraft **1.20.1**, **1.21.1** and **26.3**.
-- Supports **Fabric**, **NeoForge** (1.21.1 and 26.3) and **Forge** (1.20.1; the Forge jar also runs on NeoForge 1.20.1).
+- On Fabric, [Mod Menu](https://modrinth.com/mod/modmenu) is optional and adds a settings button to the mod list.
 
-## Whats New
+## What's New
 
-- 2D Nether
-- Complete game
-  - Stronghold is now on the strip
-  - The end portal is always centred on the strip.
-  - Nether fortresses and bastions are placed on the strip, so you can find blaze rods and piglins.
-- Now normal worlds and the End play like vanilla, and the camera switches automatically when you change dimension.
-- Servers are supported. Install the mod on both the server and the client. Players without the mod can still join, but see the world in 3D.
-
-## Changes
-
-- The world spawn fixed
-- Water, lava and blocks moved by pistons can no longer escape the strip into the void
-- Trees, ores and structures no longer float in front of or behind the strip
-- Chunks far from the strip skip terrain, cave and decoration generation, so worlds generate faster
-
-## Notes
-
-- `/locate structure` can point to the wrong place for Nether fortresses and bastions in a 2D Nether. But normally just change the last coordinate to 0 and it should work. (From Experience)
+- New camera modes:
+  - Locked (Side) (default)
+  - Locked (Angled)
+  - Third Person
+  - Free
+- Walkable width: walk in 1, 2 (default) or 3 rows of the strip, starting from the front row. Change it in the settings while playing (singleplayer, or as an operator), under Game Rules when creating a world, or with `/gamerule flat_minecraft:playable_width <1-3>`.
+- **Settings** are in Options > Video Settings, and in the mod list (Mod Menu on Fabric, the Mods screen on NeoForge and Forge).
+- **Only 2D worlds are affected**: normal worlds and the End play like vanilla, and the camera switches automatically when you change dimension.
+- **Servers are supported**: install the mod on both the server and the client. Players without the mod can still join, but see the world in 3D.
 

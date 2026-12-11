@@ -4,7 +4,7 @@ name = "2D Minecraft"
 group = "com.cyao"
 # Java package of the mod (the template default would be "<group>.<id>").
 package = "com.cyao.flatminecraft"
-version = "2.0.0"
+version = "2.1.0"
 channel_tag = ""
 description = "2D Minecraft!"
 authors = ["Cyao (cheyao)"]
@@ -49,15 +49,18 @@ deps.fabric-loader = "0.16.10"
 [fabric."1.20.1"]
 deps.minecraft = "1.20.1"
 deps.fabric-api = "0.92.13+1.20.1"
+deps.modmenu = "7.2.2"
 
 [fabric."1.21.1"]
 deps.minecraft = "1.21.1"
 deps.fabric-api = "0.116.19+1.21.1"
+deps.modmenu = "11.0.3"
 
 [fabric."26.3"]
 deps.minecraft = "26.3"
 deps.fabric-loader = "0.20.1"
 deps.fabric-api = "0.169.0+26.3"
+deps.modmenu = "21.0.3"
 
 [forge]
 

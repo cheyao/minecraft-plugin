@@ -1,3 +1,22 @@
 {
-  "generator.flat-minecraft.paper_world": "2D world"
+  "generator.flat-minecraft.paper_world": "2D World",
+  "options.flat_minecraft.camera": "2D Camera",
+  "options.flat_minecraft.camera.side": "Locked (Side)",
+  "options.flat_minecraft.camera.side.tooltip": "In 2D worlds, the camera looks straight at the strip from the side and doesn't move with the mouse.",
+  "options.flat_minecraft.camera.angled": "Locked (Angled)",
+  "options.flat_minecraft.camera.angled.tooltip": "In 2D worlds, the camera looks down at the strip at an angle, turned towards the way you face, and doesn't move with the mouse.",
+  "options.flat_minecraft.camera.third_person": "Third Person",
+  "options.flat_minecraft.camera.third_person.tooltip": "In 2D worlds, the camera follows the mouse, always in third person.",
+  "options.flat_minecraft.camera.free": "Free",
+  "options.flat_minecraft.camera.free.tooltip": "In 2D worlds, the camera works like in normal worlds: it follows the mouse, and F5 changes the perspective.",
+  "gamerule.flat_minecraft:playable_width": "2D: Playable width",
+  "gamerule.flat_minecraft:playable_width.description": "How many rows of the 2D strip players and mobs can walk in, from 1 to 3, starting from the front row.",
+  "gamerule.flat_minecraft.playable_width": "2D: Playable width",
+  "gamerule.flat_minecraft.playable_width.description": "How many rows of the 2D strip players and mobs can walk in, from 1 to 3, starting from the front row.",
+  "options.flat_minecraft.title": "2D Minecraft Settings",
+  "options.flat_minecraft.playable_width": "Walkable Width",
+  "options.flat_minecraft.playable_width.1": "1 Block",
+  "options.flat_minecraft.playable_width.2": "2 Blocks",
+  "options.flat_minecraft.playable_width.3": "3 Blocks",
+  "options.flat_minecraft.playable_width.tooltip": "How many rows of the strip players and mobs can walk in, starting from the front row. This is a setting of the current world: it changes its flat_minecraft:playable_width game rule."
 }

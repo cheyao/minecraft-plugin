@@ -17,6 +17,20 @@ are left untouched. The Nether is 2D too, and the End is vanilla.
 Strongholds always sit on the strip with their end portal centred on it, and
 Nether fortresses and bastions are placed on the strip.
 
+The camera can be changed in Options > Video Settings > 2D Camera, or from the
+mod list (with Mod Menu on Fabric, or the Mods screen on NeoForge and Forge):
+
+- **Locked (Side)** (default): fixed, looking straight at the strip.
+- **Locked (Angled)**: looking down at the strip at an angle, turned towards the
+  way you face; it swings to the mirrored angle when you turn around.
+- **Third Person**: follows the mouse, always in third person.
+- **Free**: like vanilla; F5 changes the perspective.
+
+The strip is 3 blocks wide. How many of those rows players and mobs can walk in
+is the `flat_minecraft:playable_width` game rule: 1, 2 (default) or 3, starting
+from the front row. Set it under Game Rules when creating a world, or with
+`/gamerule flat_minecraft:playable_width 3`.
+
 I've seen a 2D Minecraft video when I was small and it always sucked in my head. So I made this mod.
 
 It was quite complicated, no up to date docs on how to make a world preset was avaliable, so I had to dig through a sea of old discord messages and experiment a ton to find out how.

@@ -3,6 +3,7 @@ package com.cyao.flatminecraft.platform.fabric;
 //? fabric {
 
 import com.cyao.flatminecraft.FlatMinecraft;
+import com.cyao.flatminecraft.PlayableWidth;
 //? if >=1.20.5
 import com.cyao.flatminecraft.network.PaperWorldPayload;
 import com.cyao.flatminecraft.world.PaperWorldGenerator;
@@ -27,6 +28,8 @@ public class FabricEntrypoint implements ModInitializer {
 		FlatMinecraft.onInitialize();
 
 		Registry.register(BuiltInRegistries.CHUNK_GENERATOR, FlatMinecraft.id("paper_world"), PaperWorldGenerator.CODEC);
+		//? if >=26
+		/*Registry.register(BuiltInRegistries.GAME_RULE, FlatMinecraft.id(PlayableWidth.PATH), PlayableWidth.createRule());*/
 
 		//? if >=1.20.5
 		PayloadTypeRegistry.playS2C().register(PaperWorldPayload.TYPE, PaperWorldPayload.CODEC);

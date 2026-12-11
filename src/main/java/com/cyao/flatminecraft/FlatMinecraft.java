@@ -32,7 +32,7 @@ public class FlatMinecraft {
 	public static final String MOD_ID = /*$ mod_id*/ "flat_minecraft";
 	/** Namespace of the mod's content. Kept from 1.x (when it was the mod id) so existing worlds still load. */
 	public static final String NAMESPACE = "flat-minecraft";
-	public static final String MOD_VERSION = /*$ mod_version*/ "2.0.0";
+	public static final String MOD_VERSION = /*$ mod_version*/ "2.1.0";
 	public static final String MOD_FRIENDLY_NAME = /*$ mod_name*/ "2D Minecraft";
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
@@ -40,6 +40,9 @@ public class FlatMinecraft {
 
 	public static void onInitialize() {
 		LOGGER.info("Initializing {} {} on {}", MOD_FRIENDLY_NAME, MOD_VERSION, xplat().loader());
+		// From 26 on, game rules are registry entries, registered by the loader entrypoints
+		//? if <26
+		PlayableWidth.register();
 	}
 
 	public static void onInitializeClient() {
@@ -101,7 +104,14 @@ public class FlatMinecraft {
 
 	/** Tells the player's client whether the level it is now in is a paper world. */
 	public static void syncPlayer(ServerPlayer player) {
-		xplat().sendToPlayer(player, new PaperWorldPayload(PaperWorld.isPaperWorld((ServerLevel) player.level())));
+		ServerLevel level = (ServerLevel) player.level();
+		xplat().sendToPlayer(player, new PaperWorldPayload(PaperWorld.isPaperWorld(level), PlayableWidth.get(level)));
+	}
+
+	public static void onPlayableWidthChanged(MinecraftServer server) {
+		for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+			syncPlayer(player);
+		}
 	}
 
 	/**
@@ -129,8 +139,8 @@ public class FlatMinecraft {
 		//?}
 	}
 
-	/** Players stand in the middle row of the strip (their Z is clamped to it). */
-	private static final int SPAWN_Z = 0;
+	/** The front row of the strip, which is playable whatever the playable width. */
+	private static final int SPAWN_Z = PaperWorld.MIN_Z;
 	/** How far along the strip to look for dry land, in blocks each way. */
 	private static final int SPAWN_SEARCH_DISTANCE = 1024;
 
@@ -166,12 +176,14 @@ public class FlatMinecraft {
 	}
 
 	/** Client only. */
-	public static void onClientPayload(boolean active) {
-		PaperWorld.setClientActive(active);
+	public static void onClientPayload(PaperWorldPayload payload) {
+		PaperWorld.setClientPlayableWidth(payload.playableWidth());
+		PaperWorld.setClientActive(payload.active());
 	}
 
 	public static void onClientDisconnect() {
 		PaperWorld.setClientActive(false);
+		PaperWorld.setClientPlayableWidth(PlayableWidth.DEFAULT);
 	}
 
 	public static Platform xplat() {

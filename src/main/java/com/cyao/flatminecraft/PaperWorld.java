@@ -11,12 +11,13 @@ public final class PaperWorld {
 	/** The strip of blocks that make up the 2D world. */
 	public static final int MIN_Z = -1;
 	public static final int MAX_Z = 1;
-	/** Range entity positions are clamped to. Lower Z is towards the camera. */
-	public static final double MIN_ENTITY_Z = -1.0;
-	public static final double MAX_ENTITY_Z = 0.5;
+	/** Half the width of a player, so they stay inside the playable rows. */
+	private static final double ENTITY_HALF_WIDTH = 0.3;
 
 	/** Whether the level the client is currently in is a paper world, as last reported by the server. */
 	private static volatile boolean clientActive = false;
+	/** The playable width of that level, as last reported by the server. */
+	private static volatile int clientPlayableWidth = PlayableWidth.DEFAULT;
 
 	/** Set while this thread runs world generation that may create entities (structures, features, initial mobs). */
 	private static final ThreadLocal<Boolean> GENERATING = ThreadLocal.withInitial(() -> false);
@@ -36,6 +37,27 @@ public final class PaperWorld {
 
 	public static boolean isPaperWorld(ServerLevel level) {
 		return level.getChunkSource().getGenerator() instanceof PaperWorldGenerator;
+	}
+
+	/** How many rows of the strip entities can be in, counted from the front row (Z = {@link #MIN_Z}, nearest the camera). */
+	public static int playableWidth(Level level) {
+		if (level.isClientSide()) {
+			return clientPlayableWidth;
+		}
+		return level instanceof ServerLevel serverLevel ? PlayableWidth.get(serverLevel) : PlayableWidth.DEFAULT;
+	}
+
+	/** Keeps an entity's Z inside the playable rows. */
+	public static double clampEntityZ(Level level, double z) {
+		return Math.max(MIN_Z + ENTITY_HALF_WIDTH, Math.min(z, MIN_Z + playableWidth(level) - ENTITY_HALF_WIDTH));
+	}
+
+	public static int getClientPlayableWidth() {
+		return clientPlayableWidth;
+	}
+
+	public static void setClientPlayableWidth(int width) {
+		clientPlayableWidth = Math.max(PlayableWidth.MIN, Math.min(width, PlayableWidth.MAX));
 	}
 
 	public static boolean isClientActive() {
